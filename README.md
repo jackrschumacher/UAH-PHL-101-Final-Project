@@ -67,3 +67,20 @@ Upgrading to Hugo v0.172.0 required two changes:
    - `.Tags.ImageDescription` → `.Exif.ImageDescription`
 
    Delete this override once the theme ships a fix.
+
+## Hugo v0.173.0 compatibility changes
+
+Hugo v0.173.0 removed `.Site.LanguageCode` and `.Language.LanguageCode`, which theme v4.9.3 still uses, so the build failed. The project now overrides these theme files, each a copy with only the deprecated calls replaced:
+
+| File | Change |
+| --- | --- |
+| `layouts/_default/baseof.html` | `site.LanguageCode` → `site.Language.Locale` |
+| `layouts/_default/sitemap.xml` | `.Language.LanguageCode` → `.Language.Locale` |
+| `layouts/_default/rss.xml` | `.Language.LanguageCode` → `.Language.Locale`, `.Params.description` → `.Description` |
+| `layouts/partials/opengraph.html` | `.Language.LanguageCode` → `.Language.Locale` |
+| `layouts/partials/title.html` | `.Params.Description` → `.Description` |
+| `assets/css/main.scss` | Sass `@import` → `@use` |
+
+`hugo.toml` was also updated: `imaging.quality` became `imaging.jpeg.quality`/`imaging.webp.quality`, and the deprecated `[imaging.exif]` block was removed (Hugo's default `imaging.meta` settings already exclude GPS data).
+
+Delete these overrides once the theme ships a fix.

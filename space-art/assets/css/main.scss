@@ -1,0 +1,20 @@
+@use "normalize";
+@use "colors";
+@use "styles";
+@use "photoswipe/photoswipe";
+@use "photoswipe/photoswipe-dynamic-caption-plugin";
+@use "custom";
+
+.lazyload,
+.lazyloading {
+  opacity: 0;
+}
+
+.lazyloaded {
+  opacity: 1;
+  transition: opacity 300ms;
+}
+
+img.lazyload:not([src]) {
+  visibility: hidden;
+}

@@ -35,12 +35,15 @@ title = 'Space Art Gallery'
   section = ["HTML"]
 
 [imaging]
-  quality = 75
   resampleFilter = "CatmullRom"
-  [imaging.exif]
-    disableDate = false
-    disableLatLong = true
-    # includeFields = "ImageDescription|Orientation"
+  [imaging.jpeg]
+    quality = 75
+  [imaging.webp]
+    quality = 75
+  # Image metadata (formerly imaging.exif). Hugo's default imaging.meta
+  # settings already exclude GPS data and keep dates.
+  # [imaging.meta]
+  #   fields = ["ImageDescription", "Orientation"]
 
 
 
